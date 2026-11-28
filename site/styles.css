@@ -1,0 +1,118 @@
+:root {
+  color-scheme: light;
+  --ink: #282319;
+  --muted: #645e54;
+  --paper: #f6f0e4;
+  --card: #fffcf5;
+  --line: #d9cfc0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Aptos', 'Segoe UI', sans-serif;
+  line-height: 1.55;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  width: min(84rem, calc(100% - 2 * clamp(1.25rem, 5vw, 5rem)));
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 7vw, 6rem) 4rem;
+}
+
+header {
+  padding-block-end: clamp(1.25rem, 4vw, 2.75rem);
+  border-block-end: 1px solid var(--line);
+}
+
+header p {
+  margin: 0 0 .35rem;
+  color: #773a2b;
+  font-size: .875rem;
+  font-weight: 650;
+  letter-spacing: .055em;
+}
+
+h1 {
+  margin: 0;
+  font-family: 'Iowan Old Style', Palatino, Georgia, serif;
+  font-size: clamp(2.55rem, 7.75vw, 6.25rem);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(.9rem, 2vw, 1.5rem);
+  margin-block-start: 2rem;
+  align-items: start;
+}
+
+.lane {
+  --accent: #766852;
+  border-block-start: 4px solid var(--accent);
+  padding-block: .75rem 1rem;
+  min-width: 0;
+}
+
+.lane:nth-child(2) { --accent: #a04b36; }
+.lane:nth-child(3) { --accent: #97712c; }
+.lane:nth-child(4) { --accent: #536850; }
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: .65rem;
+}
+
+li {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .2rem;
+  background: var(--card);
+  box-shadow: 0 2px 0 #2823190a;
+  overflow-wrap: anywhere;
+}
+
+li h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.32;
+}
+
+li p {
+  margin: .5rem 0 0;
+  color: var(--muted);
+  font-size: .95rem;
+  white-space: pre-line;
+}
+
+.empty,
+.empty-board {
+  color: var(--muted);
+  margin: 0;
+}
+
+.empty-board {
+  margin-block-start: 1.5rem;
+}
+
+@media (max-width: 63rem) {
+  .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 35rem) {
+  .board { grid-template-columns: minmax(0, 1fr); }
+}
